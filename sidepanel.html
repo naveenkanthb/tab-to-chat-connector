@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Tab to Chat Connector</title>
+<link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+<main>
+  <section id="setup" hidden aria-labelledby="setup-title">
+    <h2 id="setup-title">Allow access to your tabs</h2>
+    <p>This lets it find the right tab, read it and open matching pages. Chrome will ask you to confirm once.</p>
+    <p class="hint">Chrome's message covers all websites. The extension reads pages only after you press Run, and leaves out bank and email sites it recognises.</p>
+    <div class="row">
+      <button type="button" class="primary" id="setup-yes">Allow access</button>
+      <button type="button" class="plain" id="setup-no">Ask each time</button>
+    </div>
+  </section>
+
+  <section>
+    <label for="task">What do you want from your tabs?</label>
+    <textarea id="task" rows="3" placeholder="Find the cheapest laptop with 16 GB RAM"></textarea>
+  </section>
+
+  <fieldset>
+    <legend>How far can it go?</legend>
+    <label class="choice"><input type="radio" name="reach" value="tabs"> <span>Read my tabs only<small>No API key.</small></span></label>
+    <label class="choice"><input type="radio" name="reach" value="links"> <span>Search and follow links<small>No API key. Uses each site's search box and opens matching pages in background tabs.</small></span></label>
+    <label class="choice"><input type="radio" name="reach" value="act"> <span>Click and type with AI<small>Needs an API key. Asks before it buys, sends or changes anything.</small></span></label>
+  </fieldset>
+  <section>
+    <label for="chat">Send the result to</label>
+    <select id="chat"></select>
+  </section>
+
+  <section aria-labelledby="tabs-title">
+    <h2 id="tabs-title">Tabs to read</h2>
+    <label class="choice"><input type="checkbox" id="auto"> <span>Find the right tabs for me<small>Name a site in your task, such as "on Amazon", to use that tab. Private tabs are left out.</small></span></label>
+    <div id="pick">
+    <div class="row">
+      <span class="spacer"></span>
+      <button type="button" class="link" id="all">Select all</button>
+      <button type="button" class="link" id="none">Clear</button>
+    </div>
+    <input type="search" id="search" placeholder="Search tabs" aria-label="Search tabs">
+    <ul id="tabs"></ul>
+    <p class="hint">Select all leaves out tabs marked Private. Tick those yourself if you need them.</p>
+    </div>
+  </section>
+
+  <section id="steps-box" hidden aria-labelledby="steps-title">
+    <h2 id="steps-title">Steps</h2>
+    <ol id="steps"></ol>
+  </section>
+
+  <section id="result" hidden>
+    <div class="row">
+      <h2 id="result-title">Result</h2>
+      <span class="spacer"></span>
+      <button type="button" class="link" id="copy">Copy</button>
+    </div>
+    <p id="summary" class="hint"></p>
+    <textarea id="preview" rows="12" aria-labelledby="result-title" spellcheck="false"></textarea>
+    <details id="report-box">
+      <summary>What happened to each tab</summary>
+      <ul id="report"></ul>
+    </details>
+  </section>
+
+  <details id="settings">
+    <summary>Settings</summary>
+    <fieldset>
+      <legend>Who writes the answer?</legend>
+      <label class="choice"><input type="radio" name="mode" value="chat"> <span>My chat tab<small>No API key. Works with any AI chat you choose.</small></span></label>
+      <label class="choice"><input type="radio" name="mode" value="api"> <span>Anthropic API<small>Needs a key, billed by Anthropic. Sends the finished answer to the chat.</small></span></label>
+    </fieldset>
+    <div id="api-fields">
+      <label for="key">API key</label>
+      <div class="row"><input type="password" id="key" autocomplete="off"><button type="button" class="link" id="forget">Remove</button></div>
+      <p class="hint">Saved in this Chrome profile without encryption. Don't add a key on a shared computer.</p>
+      <label for="model">Model</label>
+      <input type="text" id="model" spellcheck="false">
+      <label for="workspace" class="next">Workspace ID (optional)</label>
+      <input type="text" id="workspace" spellcheck="false" placeholder="Only for organization-wide keys">
+    </div>
+    <div class="pair">
+      <div><label for="perTab">Characters per tab</label><input type="number" id="perTab" min="500" max="100000" step="500"></div>
+      <div><label for="total">Characters in total</label><input type="number" id="total" min="1000" max="400000" step="1000"></div>
+    </div>
+    <div><label for="maxPages">Most extra pages when following links</label><input type="number" id="maxPages" min="1" max="50" step="1"></div>
+    <label class="choice"><input type="checkbox" id="otherSites"> <span>Follow links to other sites<small>Useful when you start from search results. Chrome will ask for access to all sites.</small></span></label>
+    <label class="choice"><input type="checkbox" id="chatCommand"> <span>Let me ask from the chat<small>In Claude, ChatGPT, Gemini or Copilot, type "tabs:" before your request, or use the From my tabs button.</small></span></label>
+    <label class="choice"><input type="checkbox" id="autoDetect"> <span>Notice requests by itself<small>No "tabs:" needed when a message names a site you have open, such as "best laptop from Amazon".</small></span></label>
+    <label class="choice"><input type="checkbox" id="autoSubmit"> <span>Send it for me<small>Sends the message with the information, without waiting for you to check it.</small></span></label>
+    <div>
+      <label for="bridgeToken">Connection code</label>
+      <input type="password" id="bridgeToken" autocomplete="off" placeholder="For VS Code or the Claude app">
+      <p class="hint" id="bridge-state" role="status"></p>
+    </div>
+    <label class="choice"><input type="checkbox" id="bridgeActs"> <span>Let VS Code click and type in tabs<small>VS Code asks you before anything that could buy, send or change something.</small></span></label>
+    <label class="choice"><input type="checkbox" id="autoSend"> <span>Put results in my chat box<small>You can check them there. You still press Enter yourself.</small></span></label>
+    <div><label for="maxSteps">Most steps when using AI clicks</label><input type="number" id="maxSteps" min="3" max="100" step="1"></div>
+    <div class="row">
+      <button type="button" class="plain" id="grant">Allow all sites</button>
+      <button type="button" class="plain" id="revoke">Remove site access</button>
+    </div>
+    <p class="hint">Chrome normally asks for each new site. Allow all sites stops those prompts. The extension still reads only ticked tabs, when you press Run.</p>
+  </details>
+</main>
+
+<footer>
+  <div id="ask" role="alertdialog" aria-labelledby="ask-title" aria-describedby="ask-detail" hidden>
+    <p id="ask-title"></p>
+    <p id="ask-detail" class="hint"></p>
+    <div class="row">
+      <button type="button" class="primary" id="ask-yes">Allow</button>
+      <button type="button" class="plain" id="ask-no">Skip</button>
+    </div>
+    <button type="button" class="link" id="ask-rest"></button>
+  </div>
+  <p id="status" role="status" aria-live="polite"></p>
+  <div class="row">
+    <button type="button" class="primary" id="run">Run</button>
+    <button type="button" class="plain" id="cancel" hidden>Cancel</button>
+    <button type="button" class="primary" id="send" hidden>Send to chat</button>
+  </div>
+</footer>
+<script type="module" src="sidepanel.js"></script>
+</body>
+</html>
