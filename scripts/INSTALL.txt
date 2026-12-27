@@ -1,0 +1,57 @@
+TAB TO CHAT CONNECTOR - INSTALL ON ANY COMPUTER
+Works on Mac, Windows and Linux.
+
+You need
+  - Chrome 123 or later
+  - The Claude desktop app, only if you want to ask from there
+  - VS Code 1.95 or later, only if you want to ask from Copilot there
+
+1. CHROME EXTENSION
+  a. Unzip this file. Move the folder somewhere permanent, such as Documents.
+     Chrome runs the extension from there, so don't delete it later.
+  b. In Chrome, open  chrome://extensions
+  c. Turn on Developer mode (top right).
+  d. Click Load unpacked and choose the  chrome-extension  folder.
+  e. Click the puzzle-piece icon in Chrome and pin Tab to Chat Connector.
+  f. Click its icon and press Allow access.
+
+  Use it in Claude, ChatGPT, Gemini or Microsoft Copilot in Chrome. Open Amazon in another tab,
+  then type this in the chat and press Enter:
+     best 16 GB laptop from Amazon
+  Press "Always send for me" on the card to send without checking first.
+
+2. CLAUDE APP ADD-ON (optional)
+  Lets Claude decide by itself when to use your tabs, and answer in the same chat.
+  a. Open the Claude desktop app and double-click  tab-to-chat-connector.mcpb
+     If that does nothing, go to Settings, Extensions, Advanced settings,
+     Install Extension, and choose the file.
+  b. Start a new chat and type:  connect to Chrome
+     Claude copies a connection code for you.
+  c. In Chrome, open the Tab to Chat Connector panel, go to Settings and paste
+     the code into  Connection code.
+
+  Use it in a new chat:
+     best 16 GB laptop from Amazon, use my open tabs
+
+3. VS CODE EXTENSION (optional)
+  a. In VS Code, open the Command Palette
+     (Cmd+Shift+P on Mac, Ctrl+Shift+P on Windows and Linux).
+  b. Run  Extensions: Install from VSIX  and choose
+     tab-to-chat-connector-vscode.vsix
+  c. Run  Tab to Chat Connector: Connect to Chrome  from the Command Palette.
+     This copies a connection code.
+  d. In Chrome, open the Tab to Chat Connector panel, go to Settings and paste
+     the code into  Connection code.
+     The code is the same one the Claude app uses.
+
+  Use it in Copilot Chat, in Agent mode:
+     Use my open tabs to find the best 16 GB laptop on Amazon
+
+GOOD TO KNOW
+  - Each computer makes its own connection code. Connect once on each one.
+  - Settings and API keys are not copied between computers.
+  - Chrome must run on the same computer as VS Code or the Claude app.
+  - To update, replace the files in the chrome-extension folder, click the
+    reload icon in chrome://extensions, and install the new VSIX and MCPB files.
+  - If Load unpacked or Install from VSIX is blocked, the computer is probably
+    managed by a company or school. Ask its IT team.
